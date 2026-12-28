@@ -1,0 +1,14 @@
+2026-12-28T12:53:28
+EXPLAIN (COSTS OFF)
+SELECT count(*) FROM lab5.orders_range
+WHERE o_orderdate >= DATE '2019-01-01' AND o_orderdate < DATE '2020-01-01';
+
+执行计划节选
+   ->  Partition Iterator
+         Iterations: 1
+         ->  Partitioned Seq Scan on orders_range
+               Selected Partitions:  2
+
+全表 / 命中分区 / 年内订单
+ all_orders | in_partition | in_2019
+     300000 |        91214 |   45373

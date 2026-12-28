@@ -1,0 +1,2 @@
+#!/bin/bash
+exec docker exec -i opengauss-tpch-lab su - omm -c 'gsql -X -p 5432 -d tpch_lab -v ON_ERROR_STOP=1 -P pager=off'

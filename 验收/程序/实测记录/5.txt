@@ -1,0 +1,10 @@
+2026-12-28T12:53:33
+Java 21.0.11    org.opengauss.Driver    tpch_lab    A / B 独立连接
+
+SELECT ps_availqty FROM ps WHERE ps_partkey=2022 AND ps_suppkey=1526;
+B: UPDATE ps SET ps_availqty=6 WHERE ps_partkey=2022 AND ps_suppkey=1526;
+B: COMMIT;
+
+同一条记录         A 首读    B 提交后 A 重读    A 开新事务再读
+read committed        1             6                 6
+repeatable read       1             1                 6

@@ -1,0 +1,15 @@
+2026-12-28T12:53:28
+Java 21.0.11    org.opengauss.Driver    tpch_lab    A / B 独立连接
+
+INSERT INTO region_copy(r_regionkey,r_name) VALUES(?,?);
+UPDATE region_copy SET r_name=? WHERE r_regionkey=?;
+DELETE FROM region_copy WHERE r_regionkey=?;
+
+key = 910001             A           B
+initial                  -           -
+A insert                 LAB         -
+A update                 UPDATED     -
+A commit                 UPDATED     UPDATED
+duplicate key rejected   SQLSTATE=23505
+after rollback           UPDATED     UPDATED
+A delete + commit        -           -

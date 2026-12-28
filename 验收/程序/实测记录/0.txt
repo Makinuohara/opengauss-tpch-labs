@@ -1,0 +1,15 @@
+2026-12-28T12:53:34
+SELECT o.o_orderkey AS ord, o.o_custkey AS customer,
+       l.l_linenumber AS line, l.l_partkey AS part,
+       l.l_suppkey AS supplier, l.l_quantity AS qty
+FROM public.orders o JOIN public.lineitem l ON o.o_orderkey=l.l_orderkey
+WHERE o.o_orderkey=2 ORDER BY l.l_linenumber;
+SELECT l_orderkey, COUNT(*) AS lines, SUM(l_quantity) AS units
+FROM public.lineitem WHERE l_orderkey=2 GROUP BY l_orderkey;
+
+ ord | customer | line | part  | supplier |  qty
+-----+----------+------+-------+----------+-------
+   2 |    15601 |    1 | 33638 |      671 | 24.00
+ l_orderkey | lines | units
+------------+-------+-------
+          2 |     1 | 24.00

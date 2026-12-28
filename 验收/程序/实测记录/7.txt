@@ -1,0 +1,9 @@
+2026-12-28T12:53:34
+SELECT s_suppkey, s_name, s_phone, s_acctbal
+FROM public.supplier
+WHERE s_acctbal >= ALL (SELECT s_acctbal FROM public.supplier);
+
+ s_suppkey |          s_name           |     s_phone     | s_acctbal
+-----------+---------------------------+-----------------+-----------
+       892 | Supplier#000000892        | 18-893-665-3629 |   9993.46
+(1 row)

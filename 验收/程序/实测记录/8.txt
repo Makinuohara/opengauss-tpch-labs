@@ -1,0 +1,19 @@
+2026-12-28T12:53:34
+INSERT INTO pt ... ;    -- 202200, size 300
+SAVEPOINT added;
+DELETE FROM pt WHERE p_partkey=202200;
+ROLLBACK TO added;
+ROLLBACK TO before_insert;
+
+after_delete
+--------------
+            0
+
+ p_partkey | p_size
+-----------+--------
+    202200 |    300
+
+ before_insert
+---------------
+             0
+(1 row)

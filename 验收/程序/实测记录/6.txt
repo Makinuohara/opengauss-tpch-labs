@@ -1,0 +1,18 @@
+2026-12-28T12:53:34
+   tpch   |  rows
+----------+---------
+ REGION   |       5
+ NATION   |      25
+ CUSTOMER |   30000
+ ORDERS   |  300000
+ LINEITEM | 1199969
+ PART     |   40000
+ PARTSUPP |  160000
+ SUPPLIER |    2000
+(8 rows)
+
+ contype | count
+---------+-------
+ f       |     8
+ p       |     8
+(2 rows)

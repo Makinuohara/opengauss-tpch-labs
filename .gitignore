@@ -1,0 +1,23 @@
+# macOS and Office
+.DS_Store
+._*
+~$*
+.~lock.*#
+# Local builds and run output
+__pycache__/
+*.py[cod]
+*.class
+*.log
+*.tmp
+验收/程序/实测记录/最近一次完整计划.txt
+# Local credentials and course data
+.env
+.env.*
+*.pem
+*.key
+*.dump
+*.bak
+*.zip
+*.rar
+*.tbl
+/tpch-lab-files/

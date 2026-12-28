@@ -1,0 +1,16 @@
+2026-12-28T12:53:33
+EXPLAIN (ANALYZE, TIMING OFF, BUFFERS)
+SELECT * FROM same_lines WHERE l_quantity=24;
+
+CREATE INDEX tax_first ON same_lines(l_tax,l_quantity,l_extendedprice);
+  Seq Scan on same_lines
+  Rows Removed by Filter: 1175636
+  Total runtime: 70.477 ms
+  actual rows = 24333
+
+CREATE INDEX qty_first ON same_lines(l_quantity,l_tax,l_extendedprice);
+  Bitmap Heap Scan on same_lines
+  Heap Blocks: exact=15066
+  ->  Bitmap Index Scan on qty_first
+  Total runtime: 11.148 ms
+  actual rows = 24333

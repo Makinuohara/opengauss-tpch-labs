@@ -1,0 +1,15 @@
+2026-12-28T12:53:34
+BEFORE INSERT ON test_order
+IF balance < 50 THEN RAISE EXCEPTION 'balance below 50'; END IF;
+
+ c_custkey | c_acctbal
+-----------+-----------
+         1 |     49.99
+         2 |     50.00
+(2 rows)
+
+NOTICE:  49.99  rejected  23514  balance below 50
+ id  | customer | c_acctbal
+-----+----------+-----------
+ 102 |        2 |     50.00
+(1 row)
